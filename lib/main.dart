@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/presentation/screen/counter/counter_screen.dart';
+import 'package:flutter_application_1/presentation/screen/counter/counter_function_screen.dart';
 
 void main(){
   return runApp( MyClass() );
@@ -7,6 +7,8 @@ void main(){
 
 class MyClass extends StatelessWidget
 {
+  const MyClass({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -14,7 +16,7 @@ class MyClass extends StatelessWidget
       theme: ThemeData(
         useMaterial3: true,
       ),
-      home: CounterScreen()
+      home: CounterFunctionScreen(),
     );
   }
 
