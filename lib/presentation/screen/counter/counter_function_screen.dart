@@ -39,25 +39,53 @@ class _CounterFunctionScreenState extends State<CounterFunctionScreen> {
       floatingActionButton: Column(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          FloatingActionButton( onPressed: (){
-            setState((){
-              clickCounter++;});
-          }, child: Icon( Icons.plus_one )),
-          SizedBox( height: 10 ),
-          FloatingActionButton( onPressed: (){
-            setState((){
-              clickCounter = 0;
-            });
-          }, child: Icon( Icons.refresh_outlined )),
-          SizedBox( height: 10 ),
-          FloatingActionButton( onPressed: (){
-            setState((){
-              if( clickCounter == 0) return;
-              clickCounter--;
-            });
-          }, child: Icon( Icons.exposure_minus_1_outlined))
+          CustomActionButtom(
+            icon: Icons.plus_one_outlined,
+            onPressed: (){
+              setState((){
+                clickCounter++;
+              });
+            }
+          ),
+          const SizedBox( height: 10 ),
+          CustomActionButtom(
+            icon: Icons.refresh_rounded,
+            onPressed: (){
+              setState((){
+                clickCounter = 0;
+              });
+            }
+          ),
+          const SizedBox( height: 10 ),
+          CustomActionButtom( 
+            icon: Icons.exposure_minus_1_outlined,
+            onPressed: (){
+              setState((){
+                if( clickCounter == 0 ) return;
+                clickCounter--;
+              });
+            }
+          )
         ]
       )
     );
+  }
+}
+
+class CustomActionButtom extends StatelessWidget {
+
+  final IconData icon;
+  final VoidCallback? onPressed;
+ 
+  const CustomActionButtom({
+    super.key, required this.icon, this.onPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return FloatingActionButton( 
+      shape: CircleBorder(),
+      onPressed: onPressed, 
+      child: Icon( icon));
   }
 }
