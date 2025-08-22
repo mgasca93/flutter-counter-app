@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_1/presentation/screen/counter/counter_screen.dart';
 
 void main(){
-  return runApp( MyApp() );
+  return runApp( MyClass() );
 }
 
-class MyApp extends StatelessWidget{
+class MyClass extends StatelessWidget
+{
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
