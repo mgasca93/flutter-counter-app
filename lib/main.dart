@@ -15,6 +15,7 @@ class MyClass extends StatelessWidget
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
+        colorSchemeSeed: Colors.amber,
       ),
       home: CounterFunctionScreen(),
     );
